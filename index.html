@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>다이어트 마블 : 히스토리 추적판</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="components/PlayerPanel.js"></script>
+</head>
+<body>
+
+<div class="top-controls">
+    <button class="icon-btn" onclick="toggleDarkMode()" title="다크 모드">🌙</button>
+    <button class="icon-btn" onclick="exportData()" title="데이터 백업">💾</button>
+    <button class="icon-btn" onclick="document.getElementById('import-file').click()" title="데이터 복구">📂</button>
+    <input type="file" id="import-file" style="display:none" onchange="importData(event)">
+</div>
+
+<div class="main-wrapper">
+    <div class="board-section">
+        <div class="board-container" id="board-frame">
+            <div class="board" id="board">
+                <div class="board-center">
+                    <span style="font-size:16px; color:#c8956c; letter-spacing:1px; font-weight: bold;">땅끄부부 미션</span>
+                    <div style="font-size:9px; color:#b0a0a0; margin-bottom:8px;">(숫자 칸을 누르면 기록을 봅니다)</div>
+                    <div class="mission-split-container">
+                        <div class="mission-box box-p" style="border-color: rgba(255,209,102,0.6);">
+                            <div class="mission-title" style="color:#a07800">🐻 양철현 미션</div>
+                            <div id="p-m1" class="mission-item">미션 로딩 중...</div>
+                            <div id="p-m2" class="mission-item">미션 로딩 중...</div>
+                            <input type="text" id="p-extra" class="extra-input" placeholder="+ 추가 운동 기록">
+                        </div>
+                        <div class="mission-box box-w" style="border-color: rgba(78,203,180,0.4);">
+                            <div class="mission-title" style="color:#0a7a68">🐻 이현지 미션</div>
+                            <div id="w-m1" class="mission-item">미션 로딩 중...</div>
+                            <div id="w-m2" class="mission-item">미션 로딩 중...</div>
+                            <input type="text" id="w-extra" class="extra-input" placeholder="+ 추가 운동 기록">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="p-pawn" class="pawn"></div>
+            <div id="w-pawn" class="pawn"></div>
+        </div>
+    </div>
+
+    <div class="side-section">
+        <player-panel 
+            id="panel-p" 
+            player-id="p" 
+            player-name="양철현" 
+            accent-color="var(--accent-yellow)">
+        </player-panel>
+
+        <player-panel 
+            id="panel-w" 
+            player-id="w" 
+            player-name="이현지" 
+            accent-color="var(--accent-mint)">
+        </player-panel>
+
+        <div class="chart-panel">
+            <div style="font-size:10px; color:var(--text-sub); margin-bottom:10px; text-align:center; font-weight: bold;">📊 감량 추이 (누적 감량치)</div>
+            <canvas id="weightChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
